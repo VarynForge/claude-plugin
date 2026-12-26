@@ -5,20 +5,23 @@
     "url": "https://varynforge.com"
   },
   "metadata": {
-    "description": "VarynForge plugin marketplace: keyword research, draft checking, and internal-link auditing for agents."
+    "description": "VarynForge plugin marketplace."
   },
   "plugins": [
     {
       "name": "varynforge",
       "source": "./",
-      "description": "Keyword research, draft checking, and internal-link auditing for agents. Four skills plus the VarynForge MCP server connection.",
+      "description": "Connects an agent to the VarynForge MCP server. The SEO product and its skills closed in December 2026; new tools will follow.",
       "author": {
         "name": "VarynForge",
         "url": "https://varynforge.com"
       },
       "homepage": "https://varynforge.com",
       "license": "MIT",
-      "keywords": ["keyword-research", "content", "draft-check", "interlink-audit", "internal-links", "writing", "mcp"]
+      "keywords": [
+        "varynforge",
+        "mcp"
+      ]
     }
   ]
 }
