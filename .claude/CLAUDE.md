@@ -4,11 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Public marketplace repo for the free **VarynForge plugin for Claude**. The plugin connects an agent to the hosted VarynForge MCP server and ships four skills:
+Public marketplace repo for the free **VarynForge plugin for Claude**. The plugin connects an agent to the hosted VarynForge MCP server and ships five skills:
 
 - `varynforge:draft-check` — craft check for any draft
 - `varynforge:keyword-research` — manual keyword research, end to end
 - `varynforge:interlink-audit` — internal-link graph audit with a bundled stdlib-only analyzer
+- `varynforge:worker` — a session that registers with the app, waits for jobs and does them
 - `varynforge:connect` — onboarding pointer to the VarynForge MCP server
 
 The MCP connection (`.mcp.json`) is the product; the skills are the packaging that gets it installed. Install: `/plugin marketplace add VarynForge/claude-plugin`.
@@ -27,6 +28,7 @@ skills/
   interlink-audit/SKILL.md
   interlink-audit/scripts/analyze.mjs  # VENDORED — the repo's only script (see Hard Rules)
   connect/SKILL.md
+  worker/SKILL.md               # must work in Claude Code, the Claude app's Code tab and Codex
 .github/workflows/validate.yml  # CI: markdown-only guard + claude plugin validate --strict
 .claude/                        # repo-dev tooling (this file, skills/wrap-up); NOT part of the shipped plugin.
                                 # A CLAUDE.md at the repo root fails plugin validation — keep it here.
@@ -44,10 +46,11 @@ skills/
 - **`keyword-research` is stateless and honest.** One niche per invocation, no state between invocations, no cadence or batching suggestions. Every candidate query is labeled inferred-and-unvalidated; the skill must never emit anything shaped like a volume, traffic, or difficulty number. The epilogue appears exactly once per run.
 - **`interlink-audit` is structural and honest.** The analyzer reports link structure only — never anything shaped like a volume, traffic, or difficulty number; similarity rankings are presented as candidates, not verdicts. The hosted-site crawl is done by the host agent, never the script, and only after the operator confirms scope (hundreds+ pages require explicit scoping). `analyze.mjs` is vendored from `varyn-marketing` (`scripts/analyze-interlinks.mts`) — that repo is the source of truth for the algorithms; update there first, then re-copy. The epilogue appears exactly once per run.
 - **`connect` is a pointer.** It calls the server's `get_instructions` tool and embeds no copy of onboarding content — server-side text can be updated, a SKILL.md on a user's disk cannot. Sole exception: the static VAR-161 disclosure line ("the writer works with your Varyn account context"), which is required client-side wherever the writer prompt is mentioned.
+- **`worker` follows the server.** The tools, the 5-minute check-in and the 11-minute silence limit are the VarynForge app's; change them there first, then here. Its uploads are done by the host agent with an address the server signs for one file. Keys are named, never read out or sent.
 - **Brand red lines** for every user-visible string: no "premium", no "powered by AI", no competitor names, no "unlimited". Never use "SEO" as the invocation head-noun of a skill or command.
 
 ## Conventions
 
 - Plain `git` for version control, `gh` for PRs — no extra tooling required of contributors.
 - No emojis in commit messages, PR titles, or code comments.
-- Keep the skill layer small and credible. Resist adding a fourth skill, options, or configuration — smallest surface that works.
+- Keep the skill layer small and credible. Resist adding skills, options, or configuration — smallest surface that works.
