@@ -1,7 +1,7 @@
 {
   "name": "varynforge",
   "version": "2.0.0",
-  "description": "Connects an agent to the VarynForge MCP server. The SEO product and its skills closed in December 2026; new tools will follow.",
+  "description": "Turns a Claude Code or Codex session into a worker for your shorts channel, and connects it to the VarynForge MCP server.",
   "author": {
     "name": "VarynForge",
     "url": "https://varynforge.com"
